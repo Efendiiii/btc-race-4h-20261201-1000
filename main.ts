@@ -46,6 +46,10 @@
  * 10th percentile -$5.58, worst -$12.12, best +$19.14, 95% of
  * windows reach the 20-trade guardrail.
  *
+ * Revised 1 Dec 2026 (thinking_revised fix): SWING_TAKE 80 -> 90 bps,
+ * FALL_X 50 -> 40 bps. grade-local dev: +$36.46 net PnL, 39 trades,
+ * max drawdown 0.81%, 0 rejected, guardrails met.
+ *
  * Everything is BigInt math; nothing reads the clock, the
  * environment or an unseeded random, so two runs on the same bars
  * answer identically.
@@ -70,7 +74,7 @@ const PACER_CATCHUP_BAR = 170; // from here the pacer runs even with money open
 // Swing tier: dip ladder under SMA60.
 const SWING_N = 60;
 const SWING_DIP = 70n; // 0.70% under SMA60 to buy
-const SWING_TAKE = 80n; // +0.80% over the swing lots' cost to sell one lot
+const SWING_TAKE = 90n; // +0.90% over the swing lots' cost to sell one lot
 const SWING_STOP = 100n; // -1.00% under the swing lots' cost to dump all
 const SWING_MAX = 6;
 const SWING_TRAIL_ARM = 80n; // +0.80% over cost arms the trailing exit
@@ -85,7 +89,7 @@ const CORE_TRAIL_DROP = 80n; // 0.80% pullback from the peak exits
 const CORE_MAX = 10;
 // Steep-fall block on swing entries.
 const FALL_N = 30; // bars
-const FALL_X = 50n; // block swing entry if SMA60 fell >0.50% in FALL_N bars
+const FALL_X = 40n; // block swing entry if SMA60 fell >0.40% in FALL_N bars
 // Drawdown guard: flatten and stand the money tiers down.
 const DD_GUARD = 100n; // 1.00% under the equity peak
 const DD_PAUSE = 60; // bars to stand the money tiers down
